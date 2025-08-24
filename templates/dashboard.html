@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+{% endblock %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <p>Total books: {{ total_books }}</p>
+  <p>Borrowed books: {{ borrowed_books }}</p>
+  <p>Total borrowers: {{ total_borrowers }}</p>
+
+  <h3>Overdue</h3>
+  {% if overdue %}
+    <ul>
+    {% for o in overdue %}
+      <li>{{ o.book_title }} — borrowed by {{ o.borrower_name }} (due {{ o.due_date }})</li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>No overdue items</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,57 @@
+/* General layout */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #2c3e50;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dashboard headings */
+h2 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 28px;
+  color: #34495e;
+}
+
+h3 {
+  margin-top: 40px;
+  font-size: 22px;
+  color: #2c3e50;
+}
+
+/* Stats section */
+p {
+  font-size: 16px;
+  margin: 10px auto;
+  max-width: 600px;
+  padding: 8px 12px;
+  background-color: #ecf0f1;
+  border-left: 5px solid #3498db;
+  border-radius: 4px;
+}
+
+/* Overdue list */
+ul {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0;
+  list-style-type: none;
+}
+
+li {
+  background-color: #ffe6e6;
+  border-left: 5px solid #e74c3c;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+/* No overdue message */
+p:last-of-type {
+  text-align: center;
+  font-style: italic;
+  color: #7f8c8d;
+}

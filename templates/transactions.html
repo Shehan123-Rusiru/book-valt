@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='transaction.css') }}">
+{% endblock %}
+{% block content %}
+  <h2>Transactions</h2>
+  <a href="{{ url_for('borrow') }}">New borrow</a>
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Borrower</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Late Fee</th><th>Actions</th></tr>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.borrower_name }}</td>
+        <td>{{ r.book_title }}</td>
+        <td>{{ r.borrow_date }}</td>
+        <td>{{ r.due_date }}</td>
+        <td>{{ r.return_date or '-' }}</td>
+        <td>{{ r.late_fee }}</td>
+        <td>
+          {% if not r.return_date %}
+            <form method="post" action="{{ url_for('return_book', transaction_id=r.id) }}" style="display:inline">
+              <button>Return</button>
+            </form>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

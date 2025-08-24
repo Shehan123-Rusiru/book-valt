@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='add_borrower.css') }}">
+{% endblock %}
+{% block content %}
+  <h2>Add Borrower</h2>
+  <form method="post">
+    <label>Name<input name="name"></label><br>
+    <label>Unique ID<input name="unique_id"></label><br>
+    <label>Contact<input name="contact"></label><br>
+    <label>Registration Date<input name="registration_date" type="date" value="{{ "" }}"></label><br>
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}

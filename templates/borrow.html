@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='borrows.css') }}">
+{% endblock %}
+{% block content %}
+  <h2>Borrow a Book</h2>
+  <form method="post">
+    <label>Borrower:
+      <select name="borrower_id">
+        {% for b in borrowers %}
+          <option value="{{ b.id }}">{{ b.name }} ({{ b.unique_id }})</option>
+        {% endfor %}
+      </select>
+    </label><br>
+    <label>Book:
+      <select name="book_id">
+        {% for b in books %}
+          <option value="{{ b.id }}">{{ b.title }} — {{ b.author }}</option>
+        {% endfor %}
+      </select>
+    </label><br>
+    <label>Days <input name="days" value="14" type="number"></label><br>
+    <button type="submit">Borrow</button>
+  </form>
+{% endblock %}
