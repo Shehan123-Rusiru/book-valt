@@ -242,7 +242,7 @@ def return_book(transaction_id):
         late_fee = 0.00
         if late_days > 0:
             # simple late fee: 0.50 per day (change as required)
-            late_fee = round(late_days * 0.50, 2)
+            late_fee = round(late_days * 10, 2)
 
         # set return_date and late_fee
         cur.execute("UPDATE transactions SET return_date=%s, late_fee=%s WHERE id=%s",

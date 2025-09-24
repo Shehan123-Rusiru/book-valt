@@ -5,7 +5,7 @@
 {% block content %}
   <h2>Transactions</h2>
   <a href="{{ url_for('borrow') }}">New borrow</a>
-  <table border="1" cellpadding="6">
+  <table  border="1" cellpadding="6">
     <tr><th>ID</th><th>Borrower</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Late Fee</th><th>Actions</th></tr>
     {% for r in rows %}
       <tr>
